@@ -1,190 +1,46 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>不婚影响因素与情感倾向关系图</title>
-    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
-            background-color: #fff;
-            padding: 0;
-            margin: 0;
-        }
-        #chart-container {
-            width: 100%;
-            height: 100vh;
-            min-height: 700px;
-            margin: 0 auto;
-            position: relative;
-        }
-        #main {
-            width: 100%;
-            height: 100%;
-        }
-        @media (max-width: 768px) {
-            #chart-container {
-                height: 600px;
-                min-height: 600px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div id="chart-container">
-        <div id="main"></div>
-    </div>
-
-    <script type="text/javascript">
-        // 初始化ECharts实例
-        var chartDom = document.getElementById('main');
-        var myChart = echarts.init(chartDom);
-        
-        // 图表配置
-        var option = {
-            // 添加标题
-            title: {
-                text: '不婚影响因素与情感倾向关系图',
-                left: 'center',
-                top: 10,
-                textStyle: {
-                    fontSize: 18,
-                    fontWeight: 'bold',
-                    color: '#333'
-                }
-            },
-            
-            // 添加图例说明
-            legend: {
-                type: 'plain',
-                top: 60,
-                left: 'center',
-                itemGap: 30,
-                textStyle: {
-                    fontSize: 12,
-                    color: '#666'
-                },
-                data: [
-                    {
-                        name: '影响因素',
-                        itemStyle: {
-                            color: '#FFE0DE'
-                        }
-                    },
-                    {
-                        name: '情感关键词',
-                        itemStyle: {
-                            color: '#d5eae1'
-                        }
-                    },
-                    {
-                        name: '情感极性',
-                        itemStyle: {
-                            color: '#FFA9B9'
-                        }
-                    }
-                ]
-            },
-            
-            series: {
-                type: 'sankey',
-                layout: 'none',
-                top: 100,
-                bottom: 30,
-                left: 60,
-                right: 60,
-                nodeWidth: 15,
-                nodeGap: 10,
-                emphasis: {
-                    focus: 'adjacency'
-                },
-                // 连线样式
-                lineStyle: {
-                    color: 'gradient',
-                    curveness: 0.25,
-                    opacity: 0.65,
-                    width: 1
-                },
-                // 节点数据
-                data: [
-                    // 左侧：影响因素类别
-                    { name: '经济压力', itemStyle: { color: '#FFE0DE', borderRadius: 6 } },
-                    { name: '心理状态', itemStyle: { color: '#FED8D5', borderRadius: 6 } },
-                    { name: '社会观念', itemStyle: { color: '#FECFCB', borderRadius: 6 } },
-                    { name: '家庭背景', itemStyle: { color: '#FEC7C2', borderRadius: 6 } },
-                    { name: '情感关系', itemStyle: { color: '#FEBEB8', borderRadius: 6 } },
-                    { name: '婚姻生活', itemStyle: { color: '#FEB6AF', borderRadius: 6 } },
-                    // 中间：具体关键词
-                    { name: '自由', itemStyle: { color: '#d5eae1', borderRadius: 6 } },
-                    { name: '孤独', itemStyle: { color: '#c8e2d8', borderRadius: 6 } },
-                    { name: '婚姻风险', itemStyle: { color: '#bbd9cf', borderRadius: 6 } },
-                    { name: '经济成本', itemStyle: { color: '#aed1c6', borderRadius: 6 } },
-                    { name: '原生家庭', itemStyle: { color: '#a1c8bd', borderRadius: 6 } },
-                    { name: '情感失望', itemStyle: { color: '#94c0b4', borderRadius: 6 } },
-                    { name: '社会偏见', itemStyle: { color: '#87b7ab', borderRadius: 6 } },
-                    { name: '个人发展', itemStyle: { color: '#7aafa2', borderRadius: 6 } },
-                    { name: '生育焦虑', itemStyle: { color: '#6da799', borderRadius: 6 } },
-                    // 右侧：情感标签
-                    { name: '正面', itemStyle: { color: '#FFA9B9', borderRadius: 6 } },
-                    { name: '负面', itemStyle: { color: '#FF9AA8', borderRadius: 6 } }
-                ],
-                // 连线数据
-                links: [
-                    // 经济压力 → 关键词 → 情感
-                    { source: '经济压力', target: '经济成本', value: 28 },
-                    { source: '经济成本', target: '正面', value: 15 },
-                    { source: '经济成本', target: '负面', value: 13 },
-                    // 心理状态 → 关键词 → 情感
-                    { source: '心理状态', target: '自由', value: 42 },
-                    { source: '心理状态', target: '孤独', value: 38 },
-                    { source: '自由', target: '正面', value: 38 },
-                    { source: '自由', target: '负面', value: 4 },
-                    { source: '孤独', target: '正面', value: 12 },
-                    { source: '孤独', target: '负面', value: 26 },
-                    // 社会观念 → 关键词 → 情感
-                    { source: '社会观念', target: '婚姻风险', value: 56 },
-                    { source: '社会观念', target: '社会偏见', value: 41 },
-                    { source: '婚姻风险', target: '正面', value: 35 },
-                    { source: '婚姻风险', target: '负面', value: 21 },
-                    { source: '社会偏见', target: '正面', value: 18 },
-                    { source: '社会偏见', target: '负面', value: 23 },
-                    // 家庭背景 → 关键词 → 情感
-                    { source: '家庭背景', target: '原生家庭', value: 33 },
-                    { source: '原生家庭', target: '正面', value: 11 },
-                    { source: '原生家庭', target: '负面', value: 22 },
-                    // 情感关系 → 关键词 → 情感
-                    { source: '情感关系', target: '情感失望', value: 45 },
-                    { source: '情感失望', target: '正面', value: 14 },
-                    { source: '情感失望', target: '负面', value: 31 },
-                    // 婚姻生活 → 关键词 → 情感
-                    { source: '婚姻生活', target: '生育焦虑', value: 29 },
-                    { source: '婚姻生活', target: '个人发展', value: 36 },
-                    { source: '生育焦虑', target: '正面', value: 9 },
-                    { source: '生育焦虑', target: '负面', value: 20 },
-                    { source: '个人发展', target: '正面', value: 30 },
-                    { source: '个人发展', target: '负面', value: 6 }
-                ]
-            }
-        };
-
-        // 使用配置项和数据显示图表
-        myChart.setOption(option);
-        
-        // 窗口大小改变时重绘图表
-        window.addEventListener('resize', function() {
-            myChart.resize();
-        });
-        
-        // 初始调整大小
-        setTimeout(function() {
-            myChart.resize();
-        }, 100);
-    </script>
-</body>
-</html>
+<iframe 
+    srcdoc="
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset='UTF-8'>
+            <script src='https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js'></script>
+            <style>
+                body { margin: 0; padding: 0; }
+                #chart { width: 100%; height: 100vh; }
+            </style>
+        </head>
+        <body>
+            <div id='chart'></div>
+            <script>
+                // 这里插入您的完整数据
+                var data = [ /* 您所有的数据 */ ];
+                
+                var chart = echarts.init(document.getElementById('chart'));
+                var option = {
+                    tooltip: { trigger: 'item' },
+                    series: [{
+                        type: 'tree',
+                        data: data,
+                        top: '1%',
+                        left: '7%',
+                        bottom: '1%',
+                        right: '20%',
+                        symbolSize: 7,
+                        label: { position: 'left', fontSize: 12 },
+                        leaves: { label: { position: 'right' } },
+                        emphasis: { focus: 'descendant' },
+                        expandAndCollapse: true
+                    }]
+                };
+                chart.setOption(option);
+                window.addEventListener('resize', () => chart.resize());
+            </script>
+        </body>
+        </html>
+    "
+    width="100%"
+    height="800px"
+    frameborder="0"
+    scrolling="no"
+></iframe>
